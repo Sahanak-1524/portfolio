@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahana Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+    body{
+      background:linear-gradient(120deg,#ff0080,#7928ca,#00c6ff);
+      color:white;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    header{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      text-align:center;
+    }
+
+    header h1{
+      font-size:4rem;
+      background:linear-gradient(45deg,#fff,#ffccff,#00ffff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow{from{text-shadow:0 0 10px #fff;} to{text-shadow:0 0 30px #ff00ff;}}
+
+    .typing{font-size:1.5rem;margin-top:10px;}
+
+    section{padding:60px 20px;position:relative;}
+
+    section::before,section::after{
+      content:"";position:absolute;border-radius:50%;opacity:0.3;animation:float 5s infinite alternate;
+    }
+    section::before{width:20px;height:20px;background:#fff;top:20px;left:30px;}
+    section::after{width:15px;height:15px;background:#00ffff;bottom:20px;right:40px;}
+
+    @keyframes float{0%{transform:translateY(0);}100%{transform:translateY(-20px);}}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+
+    .card{
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(15px);
+      padding:30px;border-radius:25px;text-align:center;
+      border:1px solid rgba(255,255,255,0.2);
+      transition:0.4s;position:relative;overflow:hidden;
+    }
+
+    .card:hover{transform:translateY(-10px) scale(1.05);}
+
+    /* 🎨 DIFFERENT CARD DESIGNS FOR EACH SECTION */
+
+/* Skills → Neon Glow */
+section:nth-of-type(2) .card{
+  border:2px solid #00ffff;
+  box-shadow:0 0 10px #00ffff;
+}
+section:nth-of-type(2) .card:hover{
+  box-shadow:0 0 25px #00ffff,0 0 40px #00ffff;
+}
+
+/* Tools → Neumorphism Soft Cards (Different look) */
+section:nth-of-type(3) .card{
+  background:#e6e6fa;
+  color:#333;
+  border-radius:20px;
+  box-shadow: 8px 8px 20px rgba(0,0,0,0.2),
+              -8px -8px 20px rgba(255,255,255,0.7);
+  transition:0.4s;
+  position:relative;
+}
+
+/* 🧿 Inner pressed effect on hover */
+section:nth-of-type(3) .card:hover{
+  box-shadow: inset 6px 6px 12px rgba(0,0,0,0.2),
+              inset -6px -6px 12px rgba(255,255,255,0.7);
+  transform:scale(1.05);
+}
+
+/* 🎯 Tool Icons Badge */
+section:nth-of-type(3) .card::before{
+  content:"⚙️";
+  position:absolute;
+  top:-12px;
+  right:-12px;
+  background:#7928ca;
+  color:#fff;
+  width:35px;height:35px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  font-size:16px;
+  box-shadow:0 5px 10px rgba(0,0,0,0.3);
+}
+
+section:nth-of-type(3) .card:hover{
+  box-shadow:0 0 25px #ff00ff,0 0 40px #00ffff;
+  transform:translateY(-10px) scale(1.08);
+}
+
+/* Projects → Glass + Border Animation */
+section:nth-of-type(4) .card{
+  border:2px dashed #fff;
+}
+section:nth-of-type(4) .card:hover{
+  background:linear-gradient(135deg,#7928ca,#ff0080);
+}
+
+/* Contact → Simple Elegant */
+section:nth-of-type(5) .card{
+  background:rgba(0,0,0,0.4);
+  border-radius:10px;
+}
+
+/* 🌟 BUTTON BASE */
+    .social-container{display:flex;gap:30px;margin-top:40px;}
+    .social-container a{flex:1;text-align:center;}
+
+    .btn{
+      display:block;padding:18px 0;text-decoration:none;color:white;font-weight:bold;
+      position:relative;overflow:hidden;transition:0.4s;font-size:18px;
+    }
+
+    /* 🐱 GitHub → Neon Border */
+    .github{
+      background:#000;border:2px solid #fff;border-radius:10px;
+      box-shadow:0 0 10px #fff;
+    }
+    .github:hover{box-shadow:0 0 25px #00ffff,0 0 40px #00ffff;}
+
+    /* 💼 LinkedIn → Glass Circle Style */
+    .linkedin{
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      border-radius:50px;border:1px solid #fff;
+    }
+    .linkedin:hover{background:#0077b5;transform:scale(1.1);}
+
+    /* 📄 Resume → Slanted Stylish */
+    .resume{
+      background:linear-gradient(135deg,#ff416c,#ff4b2b);
+      clip-path:polygon(0 0,100% 0,85% 100%,0% 100%);
+    }
+    .resume:hover{transform:translateY(-8px) rotate(-2deg);}
+
+    /* ✨ Shine */
+    .btn::before{
+      content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+      background:linear-gradient(120deg,transparent,rgba(255,255,255,0.6),transparent);
+      transition:0.6s;
+    }
+    .btn:hover::before{left:100%;}
+
+    footer{text-align:center;padding:20px;margin-top:40px;}
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Hi, I'm Sahana 👋</h1>
+  <h2 style="font-size:1.5rem;margin-top:10px;color:#fff;opacity:0.9;">@sahana_1524</h2>
+  <p class="typing" id="typing"></p>
+</header>
+
+<section>
+  <h2>About Me</h2>
+  <p>
+    *I have completed B.E Computer Science and Engineering.S 
+    *I did internships in UI/UX Design and Web Development. 
+    *I have also completed a Data Analytics course.
+  </p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="card">HTML</div>
+    <div class="card">CSS</div>
+    <div class="card">Python</div>
+    <div class="card">Excel</div>
+  </div>
+</section>
+
+<section>
+  <h2>Tools</h2>
+  <div class="grid">
+    <div class="card">Figma</div>
+    <div class="card">Power BI</div>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>SK Restaurant Website</h3>
+      <p>Food ordering UI/UX design using Figma.</p>
+      <p>Responsive and user-friendly interface.</p>
+    </div>
+
+    <div class="card">
+      <h3>Portfolio Website</h3>
+      <p>Personal portfolio using HTML, CSS, JS.</p>
+      <p>Includes animations and modern UI.</p>
+    </div>
+
+    <div class="card">
+      <h3>Retail Sales Analysis</h3>
+      <p>Data analysis using MySQL and Power BI.</p>
+      <p>Dashboard insights for business growth.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Contact</h2>
+  <p><i class="fas fa-envelope"></i> sahanak0316@gmail.com</p>
+</section>
+
+<section>
+  <h2>Connect With Me</h2>
+  <div class="social-container">
+    <a href="https://github.com/Sahanak-1524" target="_blank" class="btn github"><i class="fab fa-github"></i> GitHub</a>
+    <a href="https://www.linkedin.com/in/sahanak2004" target="_blank" class="btn linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    <a href="resume.pdf" target="_blank" class="btn resume"><i class="fas fa-file"></i> Resume</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Sahana Portfolio</p>
+</footer>
+
+<script>
+  const text="*************************";
+  let i=0;
+  function type(){
+    if(i<text.length){
+      document.getElementById("typing").innerHTML+=text.charAt(i);
+      i++;setTimeout(type,80);
+    }
+  }
+  type();
+</script>
+
+</body>
+</html>
